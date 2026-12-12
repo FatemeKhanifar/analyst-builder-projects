@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e6672a0c07a12e10c36c",
+  "position": {
+    "x": 330,
+    "y": 16,
+    "z": 2000,
+    "height": 104,
+    "width": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Listings"
+                    }
+                  },
+                  "Property": "Zero availability listings"
+                }
+              },
+              "queryRef": "Listings.Zero availability listings",
+              "nativeQueryRef": "Zero availability listings",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

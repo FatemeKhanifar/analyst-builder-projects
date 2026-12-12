@@ -1,0 +1,1 @@
+EVALUATE ROW("Claims",[Claim count],"Billed",[Total billed],"Paid",[Total paid],"Paid ratio",[Paid to billed])

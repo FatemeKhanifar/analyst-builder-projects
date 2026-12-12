@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "074ca50ff575eae4f3f1",
+  "position": {
+    "x": 260,
+    "y": 140,
+    "z": 6000,
+    "height": 275,
+    "width": 990,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "Service type"
+                }
+              },
+              "queryRef": "Claims.Service type",
+              "nativeQueryRef": "Service type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "Total billed"
+                }
+              },
+              "queryRef": "Claims.Total billed",
+              "nativeQueryRef": "Total billed",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "Total paid"
+                }
+              },
+              "queryRef": "Claims.Total paid",
+              "nativeQueryRef": "Total paid",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Billed and paid by service type'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

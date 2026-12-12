@@ -1,0 +1,106 @@
+{
+  "name": "LoanRisk",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Loans",
+        "columns": [
+          {
+            "name": "Cohort",
+            "dataType": "dateTime",
+            "sourceColumn": "Cohort",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Term months",
+            "dataType": "int64",
+            "sourceColumn": "Term months",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Rate band",
+            "dataType": "string",
+            "sourceColumn": "Rate band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "All count",
+            "dataType": "int64",
+            "sourceColumn": "All count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mature count",
+            "dataType": "int64",
+            "sourceColumn": "Mature count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Default count",
+            "dataType": "int64",
+            "sourceColumn": "Default count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Loans",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"jZPPCsIwDIdfpRR2q5B0TdtdfQ3xoOBtOBD/vL4Lm9KuaRV+uX3ka5LtcNAWbL8DnKONdUYjdOo+qfNlnF4KY6cNIi3VH43Ax05NN3U6T8+LNhE5CBK5X1rC3NIFTtGv97LfL+VFPvMH4pR+JhM/WQ5uKQ/N+Unkc3/klH4mUz9w7Eq5H/uHYS2RF+YPEljo3ZaqrH/VDyKe2wMnSmB6/MihLVVbPiwFIi8M7yUw1Q+cz4qovXuKBsz1MY4intn7Fpr4ra9w8voptPD/XrA5QPUF8gmoiWcvcPNPZUDiUr3L+/n6TrFCVr7UFv1X33KiL3l8Aw==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Cohort\", \"Term months\", \"Rate band\", \"All count\", \"Mature count\", \"Default count\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Cohort\", type date}, {\"Term months\", Int64.Type}, {\"Rate band\", type text}, {\"All count\", Int64.Type}, {\"Mature count\", Int64.Type}, {\"Default count\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "All loans",
+            "expression": "SUM(Loans[All count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mature loans",
+            "expression": "SUM(Loans[Mature count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "12-month defaults",
+            "expression": "SUM(Loans[Default count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "12-month default rate",
+            "expression": "DIVIDE([12-month defaults],[Mature loans])",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

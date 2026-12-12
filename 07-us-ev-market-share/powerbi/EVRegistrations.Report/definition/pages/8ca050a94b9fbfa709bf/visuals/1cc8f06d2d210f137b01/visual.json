@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "1cc8f06d2d210f137b01",
+  "position": {
+    "x": 640,
+    "y": 16,
+    "z": 3000,
+    "height": 104,
+    "width": 290,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registrations"
+                    }
+                  },
+                  "Property": "EV share"
+                }
+              },
+              "queryRef": "Registrations.EV share",
+              "nativeQueryRef": "EV share",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

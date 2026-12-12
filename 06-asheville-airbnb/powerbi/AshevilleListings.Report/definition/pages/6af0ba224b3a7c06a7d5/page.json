@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "6af0ba224b3a7c06a7d5",
+  "displayName": "Asheville listing snapshot",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

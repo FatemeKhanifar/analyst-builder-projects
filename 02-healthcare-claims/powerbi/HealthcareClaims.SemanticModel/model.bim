@@ -1,0 +1,111 @@
+{
+  "name": "HealthcareClaims",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Claims",
+        "columns": [
+          {
+            "name": "Service type",
+            "dataType": "string",
+            "sourceColumn": "Service type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Number of claims",
+            "dataType": "int64",
+            "sourceColumn": "Number of claims",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Billed amount",
+            "dataType": "decimal",
+            "sourceColumn": "Billed amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Paid amount",
+            "dataType": "decimal",
+            "sourceColumn": "Paid amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Median by service",
+            "dataType": "decimal",
+            "sourceColumn": "Median by service",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Top tail amount",
+            "dataType": "decimal",
+            "sourceColumn": "Top tail amount",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Claims",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"VY27CsJQDED/JfMl5HGTm/sBDk66lw5Fijq0iNTBv9fWWnTKIeTkNA3sx1s3XftxguRECZidTQiJIEGJWiMwZmapjB5vEooqipShTQ3shv5+7sfTc31gppuvUZjlw67rchmzeXhM/20t7rFeidUgRZ85i6DYr3q8dPeh25pKGvkrsmnJmJd+Lmixie0L\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Service type\", \"Number of claims\", \"Billed amount\", \"Paid amount\", \"Median by service\", \"Top tail amount\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Service type\", type text}, {\"Number of claims\", Int64.Type}, {\"Billed amount\", Currency.Type}, {\"Paid amount\", Currency.Type}, {\"Median by service\", Currency.Type}, {\"Top tail amount\", Currency.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Claim count",
+            "expression": "SUM(Claims[Number of claims])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total billed",
+            "expression": "SUM(Claims[Billed amount])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Total paid",
+            "expression": "SUM(Claims[Paid amount])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Paid to billed",
+            "expression": "DIVIDE([Total paid],[Total billed])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Top 5% tail payments",
+            "expression": "SUM(Claims[Top tail amount])",
+            "formatString": "#,0.00"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

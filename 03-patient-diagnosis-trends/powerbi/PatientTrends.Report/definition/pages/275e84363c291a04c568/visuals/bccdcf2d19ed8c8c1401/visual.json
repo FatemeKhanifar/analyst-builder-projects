@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bccdcf2d19ed8c8c1401",
+  "position": {
+    "x": 330,
+    "y": 16,
+    "z": 2000,
+    "height": 104,
+    "width": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Patients"
+                    }
+                  },
+                  "Property": "Missing postal group"
+                }
+              },
+              "queryRef": "Patients.Missing postal group",
+              "nativeQueryRef": "Missing postal group",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "AshevilleListings",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Listings",
+        "columns": [
+          {
+            "name": "Neighborhood",
+            "dataType": "string",
+            "sourceColumn": "Neighborhood",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Room type",
+            "dataType": "string",
+            "sourceColumn": "Room type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Listing count",
+            "dataType": "int64",
+            "sourceColumn": "Listing count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Zero availability count",
+            "dataType": "int64",
+            "sourceColumn": "Zero availability count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Group median value",
+            "dataType": "decimal",
+            "sourceColumn": "Group median value",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Review count",
+            "dataType": "int64",
+            "sourceColumn": "Review count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Listings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"bZLLagMxDEV/JXgtppb8kPwBgS4LXYYsAh1IoOmUYej3V7YzrSfjpeH4+urIp5MhERsNmOPXcpvHw3W6jy+X78VATAECgyH0A7IBSeEMlcceH0iAgvJBBg56n+LKux7vCUGvFN5aPQutvO/xzifAzDsZvPbxjlc+9HjyDPqE8nEImk/iK8/9fBQLaJVnW/pg8O28b/Pt57KMh3ma7gYSAhIYlDigsvIYlbFbRRxkMTaVIoJrbtzlsgdVnmqD+BiQHfVS2YFWIJ+KbrTc6t7GOgavbTFW07YVtyXJ5lDBIUv636DfgcgZREdlJgyt2yfSga4hSQWxNbUFJXNcf4Nth3mdlvHzD9IdIdWdYivoySS4XC/suTYt1jRf3gzttO/Xyzx+rP4yFqq9zfb2lKtZrv07G4pK1trr/As=\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Neighborhood\", \"Room type\", \"Listing count\", \"Zero availability count\", \"Group median value\", \"Review count\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Neighborhood\", type text}, {\"Room type\", type text}, {\"Listing count\", Int64.Type}, {\"Zero availability count\", Int64.Type}, {\"Group median value\", Currency.Type}, {\"Review count\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Listings",
+            "expression": "SUM(Listings[Listing count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Zero availability listings",
+            "expression": "SUM(Listings[Zero availability count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Recent reviews",
+            "expression": "SUM(Listings[Review count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Group median nightly price",
+            "expression": "IF(HASONEVALUE(Listings[Neighborhood]) && HASONEVALUE(Listings[Room type]),MAX(Listings[Group median value]))",
+            "formatString": "0.00"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

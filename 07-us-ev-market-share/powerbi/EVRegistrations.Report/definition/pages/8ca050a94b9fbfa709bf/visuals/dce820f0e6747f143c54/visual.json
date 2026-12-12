@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "dce820f0e6747f143c54",
+  "position": {
+    "x": 260,
+    "y": 415,
+    "z": 7000,
+    "height": 265,
+    "width": 990,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registrations"
+                    }
+                  },
+                  "Property": "Jurisdiction"
+                }
+              },
+              "queryRef": "Registrations.Jurisdiction",
+              "nativeQueryRef": "Jurisdiction",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registrations"
+                    }
+                  },
+                  "Property": "Battery-electric vehicles"
+                }
+              },
+              "queryRef": "Registrations.Battery-electric vehicles",
+              "nativeQueryRef": "Battery-electric vehicles",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Battery-electric counts by selected jurisdiction'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

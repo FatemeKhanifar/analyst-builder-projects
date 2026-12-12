@@ -1,0 +1,1 @@
+EVALUATE ROW("Inspections",[Inspection events],"Graded",[A–C graded events],"A",[A grades],"Share",[Share of A–C graded events with A])

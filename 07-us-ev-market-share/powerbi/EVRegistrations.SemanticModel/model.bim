@@ -1,0 +1,99 @@
+{
+  "name": "EVRegistrations",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Registrations",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Jurisdiction",
+            "dataType": "string",
+            "sourceColumn": "Jurisdiction",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Registered stock",
+            "dataType": "int64",
+            "sourceColumn": "Registered stock",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "EV stock",
+            "dataType": "int64",
+            "sourceColumn": "EV stock",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "EV change value",
+            "dataType": "int64",
+            "sourceColumn": "EV change value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Registrations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"dVfbbttGEP0Vwc962PvlsUjQxk1dF20aowjyQEuMtZDMNUgqjvv1nZmlxKVGBQIBCQ/meuaczZcvSiizvvnp0Dw2z83N2oQgvRBr6S38dsfD4et6xgx7gFgvJHzThgH69G/uAOFscBGDSKk4aN90QzPcrJXXHj9Hluldc0jfct8liKW9UYEqslpHhsyH3DfbDFWZCAUBTHnBUV3Xbsa0OY6QNiqErHVkDbxvD81r07c36wiFlQYYJg1jnzbjKn9bQfbj8yNVKQIipWD4n6HAtAWIDNAJtqq1CZeoX9rcP2Gg6OHv1IZgbXyA4lKCSJAM86jI5nG7bXYwDCVkKAtgQW4Ph9TlNGAYqSxNVlm2gttumxrapZLG0bodw+RXbF16YymXvwR8PG3amUjjNCzPx7Ybj5v9G8SJwWraM6v5t3xMQylH+yBLZ6ycuyZ1sDroxmGE6Dmgfzs03RbIIjRFiSZy0DA0m91xaMcRSre2bCtyJtylzS49Nd3NOthAnXkbOAioN+QR70YGrGxtvOGoYcA/Ly8J70I5jHOlNsDkY5/wBpUjLhl2YHe5G2lUUuiA+Syb1O/tY19uWcYQHbXHMd8bpK1ygg7KXQvzuvrQPL8Mu4Q3I6Etd7pAjvy17YcW9gxX4IjhXodruLv2R9pkLM1a2rQW12D/5H4PIKlVJNa4wFvI/bhbvWv6DJTH25KeSBH5VRTo+2ZPmwrinHkJu9+lXAZLJHVcQu73B7hAUlKlqSSl2ODu+/YpA28wDO7PBxbnj7brhrfD94ZEUMK/0fwDP/k/d3nbrm6HwuzgFSYNrPS/8nExDCulwWEUrl2BnoYRAymRYhE/tUjtoYXVO6gNWzC810/tjyIB0tJ5q2gYPf4emx0KiSH5tIpx+nPbPwOtoergi85ySAIBpWGBQhQnEPzQHhoga/c04vRd0LRhGSXHtcO4mkNKqwQOnjP2IQ2b3A2pQ6mYjJGP6uEtP0NaHFQxxqUO2tqAQZMwizKGGCZEjZkMmHZs8MfX38/+6wpCGomhNJ5lhZoN2BNPJBWsQgVaOHAgfwBcMJoaFGiPM3b2YBu0omNUlNcuQi5N2AbSOPrFMzrjKhMGsadoYlLDGfM/JkxSLVW8bGc24SiLVMMPiZC09WxmGwblLJ3QC8bIuuHZhyO1q22hbQU5+7DTtiwCcbJGVD4MhRMryCbLw2TGnY1YO+K+oUeTVHXdkxMDSWnt9vQ+OwNmJ/b0UdKTytQlz05sRBFThcqPz70ZVDtxUPScKfpGL40z7GzFXtBGyGyVWiBmL7aqsFBQuMVCmBtHXdxfl4j1kis/hkmV7VJt2i1hsyMr4zG1jYU3ZgFbWDK8GPDa1KSEC9jJkr1BjNF+etTOoNmSnZPTWZO9nCGzJcPbTZaJkgz4BejkyZoUpLwn6KVYYS5MWWpXiHzJiYUpW01SgLJBE1MXwNmVgyt+WyZ7ATu7siUqAyE1Ox9my6BPZf7ky3rZztKYS1qiU5365MsWhRr1hPZk6rVXxqwVGcP0yqpLm425PFjJ+yBdnevSmeHAJ0pSUF0v/sKbBe29kK2GMW9WkhJrep6HyKBnby6d0AupJsrSmknwrC3/rQgL2OTNXmhN9kbh4oJ0kzkrSd8cPVXkgh+zO5cLKOcu6yCVO8eJkLowxNeDWNqzp3EpTc9FbKICXvizCWT5xabq2mp/dsYU36Qt1Dud/TkULUIE3srX/wA=\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Year\", \"Jurisdiction\", \"Registered stock\", \"EV stock\", \"EV change value\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Year\", Int64.Type}, {\"Jurisdiction\", type text}, {\"Registered stock\", Int64.Type}, {\"EV stock\", Int64.Type}, {\"EV change value\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Registered vehicles",
+            "expression": "VAR Latest = MAX(Registrations[Year]) RETURN CALCULATE(SUM(Registrations[Registered stock]), KEEPFILTERS(Registrations[Year] = Latest))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Battery-electric vehicles",
+            "expression": "VAR Latest = MAX(Registrations[Year]) RETURN CALCULATE(SUM(Registrations[EV stock]), KEEPFILTERS(Registrations[Year] = Latest))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "EV share",
+            "expression": "DIVIDE([Battery-electric vehicles],[Registered vehicles])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "EV count change",
+            "expression": "IF(HASONEVALUE(Registrations[Year]),SUM(Registrations[EV change value]))",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

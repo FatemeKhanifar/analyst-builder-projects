@@ -1,0 +1,98 @@
+{
+  "name": "RestaurantInspections",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Inspections",
+        "columns": [
+          {
+            "name": "Borough",
+            "dataType": "string",
+            "sourceColumn": "Borough",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cuisine",
+            "dataType": "string",
+            "sourceColumn": "Cuisine",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Event count",
+            "dataType": "int64",
+            "sourceColumn": "Event count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Graded count",
+            "dataType": "int64",
+            "sourceColumn": "Graded count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "A count",
+            "dataType": "int64",
+            "sourceColumn": "A count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Inspections",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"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\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Borough\", \"Cuisine\", \"Event count\", \"Graded count\", \"A count\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Borough\", type text}, {\"Cuisine\", type text}, {\"Event count\", Int64.Type}, {\"Graded count\", Int64.Type}, {\"A count\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Inspection events",
+            "expression": "SUM(Inspections[Event count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "A–C graded events",
+            "expression": "SUM(Inspections[Graded count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "A grades",
+            "expression": "SUM(Inspections[A count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Share of A–C graded events with A",
+            "expression": "DIVIDE([A grades],[A–C graded events])",
+            "formatString": "0.00%"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

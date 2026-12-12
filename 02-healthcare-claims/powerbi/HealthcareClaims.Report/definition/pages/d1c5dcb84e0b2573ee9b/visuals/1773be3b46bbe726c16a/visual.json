@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "1773be3b46bbe726c16a",
+  "position": {
+    "x": 260,
+    "y": 430,
+    "z": 7000,
+    "height": 255,
+    "width": 990,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "Service type"
+                }
+              },
+              "queryRef": "Claims.Service type",
+              "nativeQueryRef": "Service type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "Top 5% tail payments"
+                }
+              },
+              "queryRef": "Claims.Top 5% tail payments",
+              "nativeQueryRef": "Top 5% tail payments",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Payments in the global top 5% of claims'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

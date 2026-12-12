@@ -1,0 +1,1 @@
+EVALUATE ROW("All loans",[All loans],"Mature loans",[Mature loans],"Defaults",[12-month defaults],"Rate",[12-month default rate])

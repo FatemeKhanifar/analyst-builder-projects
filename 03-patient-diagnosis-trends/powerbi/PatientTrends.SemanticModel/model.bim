@@ -1,0 +1,137 @@
+{
+  "name": "PatientTrends",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Patients",
+        "columns": [
+          {
+            "name": "Age band",
+            "dataType": "string",
+            "sourceColumn": "Age band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Insurance group",
+            "dataType": "string",
+            "sourceColumn": "Insurance group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Patient count",
+            "dataType": "int64",
+            "sourceColumn": "Patient count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing postal value",
+            "dataType": "int64",
+            "sourceColumn": "Missing postal value",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Patients",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"i45WMtA1NFfSUXLOz81NLUrOTMxR0jGy1DGJ1YFLBZQm5WQmK+kYG+gYIQkHp+akKQQkVgIlzHSMkSRC87Lz8svzEBoMLXSNLdHsQJeDW2IGsRsmjmSLAcQWmAzcGqBzwUaZGOiamaBbYwoxDiaH5BdjZHEUawyRZZB9A9ZiZqqNwy8QGZgVQGchqUexwAQhjjAeFIixAA==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Age band\", \"Insurance group\", \"Patient count\", \"Missing postal value\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Age band\", type text}, {\"Insurance group\", type text}, {\"Patient count\", Int64.Type}, {\"Missing postal value\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Patients in published groups",
+            "expression": "SUM(Patients[Patient count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing postal group",
+            "expression": "SUM(Patients[Missing postal value])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Visits",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "dateTime",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "Diagnosis group",
+            "dataType": "string",
+            "sourceColumn": "Diagnosis group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Visit count",
+            "dataType": "int64",
+            "sourceColumn": "Visit count",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Patients with code",
+            "dataType": "int64",
+            "sourceColumn": "Patients with code",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Visits",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Compressed = \"fZdLagNBDAXv4rUNo/5rn0METO5/jfRkk3nWqECQReGMVFKL7vf7UY7SX4fteDwfX9+v/cfmjp9nZAVYBdaATWALmG82dtyxsVnfccfsAHiyuuOO9cCKiNFkCiRapEDNpVCiRZLJWANWgZ3fazvu2AR2TkzZccdGYFVq0O5WmKYK01SlhowZQQe2QgerFJgxC9KqTIxOUxXZypp8T/NsIKaJbM2zqZgUAqPfzTBpTWRnbAVpTaRlrAbWYdI6CO2w7zpNU4cx7LBgOyzDDse6g7QusjNWw6QNWL5D8tTGD/mfGRvADFhchUOalLEeah/gZYjrzMtf43WnTUhmwjqY8sGMVWAObAJbwEYofmrxGTyZ7bhjPbAFXVpQ/AJpSxPNYAG2gDmwuLQXXCuWTEUm5uzEseOfOUhzkOYkxqFAFzFahEOBDmfJYdQcrhUuDVRpLo0QZkd+MbywIPTCGrAo9AqB0e8cWJi0C6uf0i6sgJgVmOV7xCw/SWZQn4Fsy4fC9HWSsgNgC2L0mZGxCmL883iaXop10uCibQWElvxYm160M7aATWAefJb8NWT6AFFnH6+aP/jzCw==\",",
+                "    Records = Json.Document(Binary.Decompress(Binary.FromText(Compressed, BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Raw = Table.FromRows(Records, {\"Month\", \"Diagnosis group\", \"Visit count\", \"Patients with code\"}),",
+                "    Typed = Table.TransformColumnTypes(Raw, {{\"Month\", type date}, {\"Diagnosis group\", type text}, {\"Visit count\", Int64.Type}, {\"Patients with code\", Int64.Type}}, \"en-US\")",
+                "in Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Visits in published groups",
+            "expression": "SUM(Visits[Visit count])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+EVALUATE ROW("Registered vehicles",[Registered vehicles],"Electric",[Battery-electric vehicles],"Share",[EV share])
+EVALUATE SUMMARIZECOLUMNS(Registrations[Year],"Stock",[Registered vehicles],"EV stock",[Battery-electric vehicles]) ORDER BY Registrations[Year]

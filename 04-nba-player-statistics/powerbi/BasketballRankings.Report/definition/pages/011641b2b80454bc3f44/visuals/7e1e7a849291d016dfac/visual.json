@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7e1e7a849291d016dfac",
+  "position": {
+    "x": 285,
+    "y": 20,
+    "z": 2000,
+    "height": 650,
+    "width": 965,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Season"
+                }
+              },
+              "queryRef": "Rankings.Season",
+              "nativeQueryRef": "Season",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Fictional ID"
+                }
+              },
+              "queryRef": "Rankings.Fictional ID",
+              "nativeQueryRef": "Fictional ID",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Position"
+                }
+              },
+              "queryRef": "Rankings.Position",
+              "nativeQueryRef": "Position",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Age"
+                }
+              },
+              "queryRef": "Rankings.Age",
+              "nativeQueryRef": "Age",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Games"
+                }
+              },
+              "queryRef": "Rankings.Games",
+              "nativeQueryRef": "Games",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Points per game"
+                }
+              },
+              "queryRef": "Rankings.Points per game",
+              "nativeQueryRef": "Points per game",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Rebounds per game"
+                }
+              },
+              "queryRef": "Rankings.Rebounds per game",
+              "nativeQueryRef": "Rebounds per game",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Assists per game"
+                }
+              },
+              "queryRef": "Rankings.Assists per game",
+              "nativeQueryRef": "Assists per game",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "True shooting"
+                }
+              },
+              "queryRef": "Rankings.True shooting",
+              "nativeQueryRef": "True shooting",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Balanced rank"
+                }
+              },
+              "queryRef": "Rankings.Balanced rank",
+              "nativeQueryRef": "Balanced rank",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rankings"
+                    }
+                  },
+                  "Property": "Scoring-heavy rank"
+                }
+              },
+              "queryRef": "Rankings.Scoring-heavy rank",
+              "nativeQueryRef": "Scoring-heavy rank",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranking sensitivity by player-season'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
