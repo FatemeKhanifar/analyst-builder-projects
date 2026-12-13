@@ -1,6 +1,6 @@
 # Analyst Builder case studies
 
-Seven independently implemented BI and analytics cases inspired by the [Analyst Builder project catalog](https://analystbuilder.com/projects). The public project pages were checked on 12 December 2026. The original course files and their redistribution terms were unavailable. Each case documents its verified alternative or explicitly synthetic fixture. AI assistance was used for implementation, tests and documentation.
+Seven SQL Server and Power BI case studies inspired by the [Analyst Builder project catalog](https://analystbuilder.com/projects). Each case identifies its public source or synthetic fixture. AI assistance was used for implementation, tests and documentation.
 
 | Case study | Focus |
 | --- | --- |
@@ -12,7 +12,7 @@ Seven independently implemented BI and analytics cases inspired by the [Analyst 
 | [Asheville short-term listings](06-asheville-airbnb/) | Price distribution, availability and recent reviews |
 | [U.S. EV registrations](07-us-ev-market-share/) | Multi-year registration counts and fleet share |
 
-Use the setup instructions and Persian interview guides within each case. The Power BI Projects contain aggregate report inputs and native DAX measures. The SQL assertions and model-level checks can be reproduced locally.
+Each case includes setup instructions and verification queries. The Power BI Projects contain aggregate report inputs and native DAX measures. The SQL assertions and model-level checks can be reproduced locally.
 
 ## Related flagship repositories
 
@@ -22,6 +22,6 @@ Use the setup instructions and Persian interview guides within each case. The Po
 
 ## Verification
 
-SQL Server ran each case. The seven native models refreshed in standard Power BI Desktop, and their headline DAX results matched SQL Server. All 100 Power BI definitions with a declared schema passed validation. Open any case for its verification instructions, Desktop screenshots and Persian interview guide.
+SQL Server ran each case. The seven native models refreshed in standard Power BI Desktop, and their headline DAX results matched SQL Server. All 100 Power BI definitions with a declared schema passed validation. Open any case for its verification instructions and Desktop screenshots.
 
 The borough inspection and healthcare spending charts display their overlapping measures side by side. The Asheville price chart shows a separate median by room type and postal-code group.

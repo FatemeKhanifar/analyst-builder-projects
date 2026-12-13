@@ -13,10 +13,8 @@ Archive SHA-256 `938afd9f96046a6106101e268ab1a8e28ee69d43e6f0c8a57483fd619ee9609
 
 Price quartiles use nonmissing posted nightly USD amounts. The source area labels are postal-code groups. Calendar availability and review counts over the preceding 30 days are imperfect activity proxies. Neither measures booked nights. The snapshots may include suspended or unavailable listings.
 
-Open [AshevilleListings.pbip](powerbi/AshevilleListings.pbip) in standard Power BI Desktop and refresh. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
+Open [AshevilleListings.pbip](powerbi/AshevilleListings.pbip) in standard Power BI Desktop and refresh. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects).
 
 The grouped price chart shows a separate median for each room type in a postal-code group. [The DAX check](powerbi/verify.dax) matched the 214.17 USD median for entire homes in 28806 and verified that the measure returns blank when the filter includes multiple room types.
-
-[Persian interview guide](INTERVIEW_GUIDE_FA.md)
 
 Power BI Desktop screenshots are available for [Asheville listing snapshot](docs/screenshots/asheville-listing-snapshot.png).

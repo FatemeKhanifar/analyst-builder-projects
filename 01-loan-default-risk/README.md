@@ -12,8 +12,6 @@ sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -i analyze.sql
 
 SQL Server verified 1,800 loans, of which 1,432 were mature and 368 were excluded from the outcome denominator. There were 146 defaults in mature loans, a 10.20% rate. The differences reflect the generator. This exercise offers no borrower scores, causal conclusions or lending decisions.
 
-Open [the Power BI Project](powerbi/LoanRisk.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
-
-[Persian interview guide](INTERVIEW_GUIDE_FA.md)
+Open [the Power BI Project](powerbi/LoanRisk.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects).
 
 Power BI Desktop screenshots are available for [Synthetic loan cohorts](docs/screenshots/synthetic-loan-cohorts.png).

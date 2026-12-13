@@ -12,8 +12,6 @@ sqlcmd -S '.\SQLEXPRESS' -E -C -b -I -i analyze.sql
 
 SQL Server verified 500 fictional patients and 2,000 visits. The visit fact includes 117 missing diagnosis groups and 86 missing procedure groups. Code coverage and sample frequencies do not describe real patient prevalence or treatment.
 
-Open [the Power BI Project](powerbi/PatientTrends.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
-
-[Persian interview guide](INTERVIEW_GUIDE_FA.md)
+Open [the Power BI Project](powerbi/PatientTrends.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects).
 
 Power BI Desktop screenshots are available for [Synthetic patient profile](docs/screenshots/synthetic-patient-profile.png), [Diagnosis trends](docs/screenshots/diagnosis-trends.png).

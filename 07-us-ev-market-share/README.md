@@ -11,8 +11,6 @@ The parser verifies the selected year and the twelve fuel categories. The 50 sta
 
 SQL Server verified 4,503,700 battery-electric registrations (1.55%) in 2024 and 5,689,100 (1.94%) in 2025. California had the largest absolute increase, approximately 309,200. Changes represent registration stock, so they cannot establish new-vehicle sales share. A rounded zero may conceal a small underlying count. Individual counts and percent changes should be read with the source’s rounding caveat.
 
-Open [EVRegistrations.pbip](powerbi/EVRegistrations.pbip) in standard Power BI Desktop and refresh. The case follows the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance.
-
-[Persian interview guide](INTERVIEW_GUIDE_FA.md)
+Open [EVRegistrations.pbip](powerbi/EVRegistrations.pbip) in standard Power BI Desktop and refresh. The case follows the [Analyst Builder catalog](https://analystbuilder.com/projects).
 
 Power BI Desktop screenshots are available for [Light-duty registrations](docs/screenshots/light-duty-registrations.png).
