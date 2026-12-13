@@ -14,4 +14,8 @@ SQL Server verified 2,400 claims for 520 fictional members, 2,395,560.00 billed 
 
 Open [the Power BI Project](powerbi/HealthcareClaims.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
 
+The service-type chart places billed and paid amounts side by side. [The DAX check](powerbi/verify.dax) returned a 68.97% paid-to-billed ratio on the fixture.
+
 [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+
+Power BI Desktop screenshots are available for [Synthetic healthcare costs](docs/screenshots/synthetic-healthcare-costs.png).

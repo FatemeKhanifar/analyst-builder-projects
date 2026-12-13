@@ -14,3 +14,5 @@ SQL Server verified 4,503,700 battery-electric registrations (1.55%) in 2024 and
 Open [EVRegistrations.pbip](powerbi/EVRegistrations.pbip) in standard Power BI Desktop and refresh. The case follows the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance.
 
 [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+
+Power BI Desktop screenshots are available for [Light-duty registrations](docs/screenshots/light-duty-registrations.png).

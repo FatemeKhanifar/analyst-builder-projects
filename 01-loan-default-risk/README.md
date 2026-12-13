@@ -15,3 +15,5 @@ SQL Server verified 1,800 loans, of which 1,432 were mature and 368 were exclude
 Open [the Power BI Project](powerbi/LoanRisk.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
 
 [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+
+Power BI Desktop screenshots are available for [Synthetic loan cohorts](docs/screenshots/synthetic-loan-cohorts.png).

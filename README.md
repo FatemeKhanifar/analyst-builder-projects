@@ -22,4 +22,6 @@ Use the setup instructions and Persian interview guides within each case. The Po
 
 ## Verification
 
-SQL Server ran each case. The seven native semantic models also refreshed locally and their DAX headline results matched the SQL outputs. The Power BI JSON definitions passed Microsoft schema validation. Standalone Desktop canvas and screenshot checks are tracked separately.
+SQL Server ran each case. The seven native models refreshed in standard Power BI Desktop, and their headline DAX results matched SQL Server. All 100 Power BI definitions with a declared schema passed validation. Open any case for its verification instructions, Desktop screenshots and Persian interview guide.
+
+The borough inspection and healthcare spending charts display their overlapping measures side by side. The Asheville price chart shows a separate median by room type and postal-code group.

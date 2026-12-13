@@ -13,4 +13,8 @@ The SQL report includes inspection types, cuisine/borough counts, code frequenci
 
 Open [RestaurantInspections.pbip](powerbi/RestaurantInspections.pbip) in standard Power BI Desktop and refresh. [The DAX check](powerbi/verify.dax) matched the 2,190 inspection events, 1,350 consistently A–C graded events and 1,084 A grades from SQL Server.
 
+The borough chart places all inspections and the consistently graded subset side by side. The A-share chart uses the consistently graded group as its denominator.
+
 [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+
+Power BI Desktop screenshots are available for [January 2025 inspection outcomes](docs/screenshots/inspection-outcomes.png).

@@ -1,1 +1,13 @@
 EVALUATE ROW("Listings",[Listings],"Zero availability",[Zero availability listings],"Recent reviews",[Recent reviews])
+
+EVALUATE
+ROW (
+    "28806 entire home median",
+        CALCULATE (
+            [Group median nightly price],
+            Listings[Neighborhood] = "28806",
+            Listings[Room type] = "Entire home/apt"
+        ),
+    "Multi-room median is blank",
+        ISBLANK (CALCULATE ([Group median nightly price], Listings[Neighborhood] = "28806"))
+)

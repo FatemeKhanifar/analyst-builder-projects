@@ -14,4 +14,6 @@ SQL Server verified 600 fictional player-seasons and one balanced winner per sea
 
 Open [the Power BI Project](powerbi/BasketballRankings.pbip) in standard Power BI Desktop and refresh the embedded SQL summary. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
 
+The refreshed report showed 169 eligible player-seasons and a maximum of 26.0 points per game. View the Desktop captures of [simulated seasons](docs/screenshots/simulated-seasons.png) and [ranking sensitivity](docs/screenshots/ranking-sensitivity.png).
+
 [Persian interview guide](INTERVIEW_GUIDE_FA.md)

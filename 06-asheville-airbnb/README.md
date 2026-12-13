@@ -15,4 +15,8 @@ Price quartiles use nonmissing posted nightly USD amounts. The source area label
 
 Open [AshevilleListings.pbip](powerbi/AshevilleListings.pbip) in standard Power BI Desktop and refresh. The case is based on the [Analyst Builder catalog](https://analystbuilder.com/projects) and was developed with AI assistance on 12 December 2026.
 
+The grouped price chart shows a separate median for each room type in a postal-code group. [The DAX check](powerbi/verify.dax) matched the 214.17 USD median for entire homes in 28806 and verified that the measure returns blank when the filter includes multiple room types.
+
 [Persian interview guide](INTERVIEW_GUIDE_FA.md)
+
+Power BI Desktop screenshots are available for [Asheville listing snapshot](docs/screenshots/asheville-listing-snapshot.png).
